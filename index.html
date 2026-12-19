@@ -3,106 +3,207 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Rocket Game</title>
+  <title>Rocket UI</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      user-select: none;
+    }
+
     body {
-      background: #0b0f19;
+      background: #070b14;
       color: #f8fafc;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 16px;
+      padding: 14px;
+      gap: 12px;
     }
-    .topbar {
+
+    .header {
       width: 100%;
       max-width: 460px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #131a2a;
       padding: 12px 16px;
-      border-radius: 14px;
-      border: 1px solid #1e293b;
-      font-size: 14px;
+      border-radius: 16px;
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      backdrop-filter: blur(10px);
     }
-    .stage {
+
+    .badge {
+      font-size: 13px;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+    }
+
+    .history {
       width: 100%;
       max-width: 460px;
-      height: 320px;
-      background: radial-gradient(circle at top, #172554 0%, #0f172a 65%, #090d16 100%);
-      border-radius: 20px;
-      border: 1px solid #1e293b;
-      position: relative;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      white-space: nowrap;
+    }
+
+    .pill.high {
+      color: #34d399;
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .pill.low {
+      color: #f87171;
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    .canvas-box {
+      width: 100%;
+      max-width: 460px;
+      height: 360px;
+      border-radius: 22px;
       overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      background: #090e1a;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hud {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin: 16px 0;
+      text-align: center;
+      padding: 16px;
     }
-    .multiplier {
-      font-size: 48px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: #38bdf8;
-      z-index: 2;
+
+    .multiplier-text {
+      font-size: 52px;
+      font-weight: 900;
+      color: #f8fafc;
+      text-shadow: 0 4px 24px rgba(56, 189, 248, 0.45);
+      line-height: 1.1;
     }
-    .multiplier.crashed {
-      color: #ef4444;
+
+    .multiplier-text.stop {
+      color: #fb7185;
+      text-shadow: 0 4px 24px rgba(251, 113, 133, 0.45);
     }
-    .status {
-      margin-top: 8px;
-      font-size: 14px;
+
+    .multiplier-text.saved {
+      color: #34d399;
+      text-shadow: 0 4px 24px rgba(52, 211, 153, 0.45);
+    }
+
+    .sub-label {
+      margin-top: 6px;
+      font-size: 13px;
       color: #94a3b8;
-      z-index: 2;
+      background: rgba(9, 14, 26, 0.65);
+      padding: 4px 12px;
+      border-radius: 999px;
     }
-    .rocket {
-      font-size: 42px;
-      position: absolute;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      transition: transform 0.08s linear;
-    }
-    .controls {
+
+    .actions {
       width: 100%;
       max-width: 460px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
+
     button {
-      padding: 14px;
+      padding: 15px;
+      border-radius: 15px;
       border: none;
-      border-radius: 12px;
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
-    .btn-start { background: #22c55e; color: #052e16; }
-    .btn-cashout { background: #f59e0b; color: #1c1917; }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .launch-btn {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #04210f;
+    }
+
+    .stop-btn {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #041826;
+    }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <span id="user-info">کاربر تلگرام</span>
-    <span>امتیاز: <strong id="score">0</strong></span>
+  <div class="header">
+    <div class="badge">
+      <span class="dot"></span>
+      <span id="player-name">مهمان</span>
+    </div>
+    <div class="badge">
+      <span>امتیاز:</span>
+      <strong id="points">0</strong>
+    </div>
   </div>
 
-  <div class="stage">
-    <div id="multiplier" class="multiplier">1.00x</div>
-    <div id="status" class="status">آماده برای شروع</div>
-    <div id="rocket" class="rocket">🚀</div>
+  <div id="history" class="history"></div>
+
+  <div class="canvas-box">
+    <canvas id="gameCanvas"></canvas>
+    <div class="hud">
+      <div id="multText" class="multiplier-text">1.00x</div>
+      <div id="subLabel" class="sub-label">آماده حرکت</div>
+    </div>
   </div>
 
-  <div class="controls">
-    <button id="start-btn" class="btn-start">شروع پرواز</button>
-    <button id="cashout-btn" class="btn-cashout" disabled>برداشت (Cash Out)</button>
+  <div class="actions">
+    <button id="launchBtn" class="launch-btn">شروع حرکت</button>
+    <button id="stopBtn" class="stop-btn" disabled>ثبت امتیاز</button>
   </div>
 
   <script>
@@ -111,80 +212,171 @@
       tg.ready();
       tg.expand();
       const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-      if (user) {
-        document.getElementById("user-info").textContent = user.first_name || "کاربر";
+      if (user && user.first_name) {
+        document.getElementById("player-name").textContent = user.first_name;
       }
     }
 
-    const multEl = document.getElementById("multiplier");
-    const statusEl = document.getElementById("status");
-    const rocketEl = document.getElementById("rocket");
-    const startBtn = document.getElementById("start-btn");
-    const cashoutBtn = document.getElementById("cashout-btn");
-    const scoreEl = document.getElementById("score");
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const multText = document.getElementById("multText");
+    const subLabel = document.getElementById("subLabel");
+    const pointsEl = document.getElementById("points");
+    const historyEl = document.getElementById("history");
+    const launchBtn = document.getElementById("launchBtn");
+    const stopBtn = document.getElementById("stopBtn");
 
-    let running = false;
-    let multiplier = 1.0;
-    let crashAt = 1.5;
-    let score = 0;
-    let loopId = null;
+    let width = 0;
+    let height = 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    function startRound() {
-      if (running) return;
-      running = true;
-      multiplier = 1.0;
-      crashAt = Number((1.2 + Math.random() * 3.5).toFixed(2));
-      multEl.classList.remove("crashed");
-      multEl.textContent = "1.00x";
-      statusEl.textContent = "در حال اوج گرفتن...";
-      startBtn.disabled = true;
-      cashoutBtn.disabled = false;
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
 
-      const startTime = performance.now();
+    const stars = Array.from({ length: 45 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.8 + Math.random() * 1.8,
+      speed: 0.08 + Math.random() * 0.22
+    }));
 
-      loopId = setInterval(() => {
-        const elapsed = (performance.now() - startTime) / 1000;
-        multiplier = Number((1 + elapsed * 0.45 + Math.pow(elapsed, 1.35) * 0.08).toFixed(2));
-        multEl.textContent = multiplier.toFixed(2) + "x";
+    let active = false;
+    let locked = false;
+    let mult = 1.0;
+    let limitMult = 2.0;
+    let points = 0;
+    let startTime = 0;
+    let trail = [];
 
-        const climb = Math.min(elapsed * 32, 160);
-        const sway = Math.sin(elapsed * 8) * 14;
-        rocketEl.style.transform = `translate(calc(-50% + ${sway}px), -${climb}px) rotate(-12deg)`;
+    function addHistory(val, isGood) {
+      const item = document.createElement("div");
+      item.className = "pill " + (isGood ? "high" : "low");
+      item.textContent = val.toFixed(2) + "x";
+      historyEl.prepend(item);
+      if (historyEl.children.length > 8) {
+        historyEl.lastElementChild.remove();
+      }
+    }
 
-        if (multiplier >= crashAt) {
-          clearInterval(loopId);
-          running = false;
-          multEl.classList.add("crashed");
-          statusEl.textContent = `انفجار در ${crashAt.toFixed(2)}x!`;
-          rocketEl.textContent = "💥";
-          startBtn.disabled = false;
-          cashoutBtn.disabled = true;
-          setTimeout(() => {
-            rocketEl.textContent = "🚀";
-            rocketEl.style.transform = "translate(-50%, 0)";
-          }, 1200);
+    function startFlight() {
+      if (active) return;
+      active = true;
+      locked = false;
+      mult = 1.0;
+      limitMult = Number((1.3 + Math.random() * 3.8).toFixed(2));
+      startTime = performance.now();
+      trail = [];
+
+      multText.className = "multiplier-text";
+      multText.textContent = "1.00x";
+      subLabel.textContent = "در حال صعود...";
+      launchBtn.disabled = true;
+      stopBtn.disabled = false;
+    }
+
+    function lockScore() {
+      if (!active || locked) return;
+      locked = true;
+      active = false;
+
+      const gained = Math.round(mult * 15);
+      points += gained;
+      pointsEl.textContent = points;
+      multText.className = "multiplier-text saved";
+      subLabel.textContent = `ثبت شد (+${gained} امتیاز)`;
+      addHistory(mult, true);
+
+      launchBtn.disabled = false;
+      stopBtn.disabled = true;
+    }
+
+    function render(now) {
+      // پس‌زمینه گرادیانی فضا
+      const bg = ctx.createLinearGradient(0, 0, 0, height);
+      bg.addColorStop(0, "#0b132b");
+      bg.addColorStop(0.6, "#0d1b2a");
+      bg.addColorStop(1, "#070b14");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, width, height);
+
+      // ستاره‌ها
+      const starSpeedBoost = active ? 2.6 : 1;
+      for (const s of stars) {
+        s.y += (s.speed * starSpeedBoost) / height * 16;
+        if (s.y > 1) {
+          s.y = 0;
+          s.x = Math.random();
         }
-      }, 60);
+        ctx.beginPath();
+        ctx.arc(s.x * width, s.y * height, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(226, 232, 240, 0.55)";
+        ctx.fill();
+      }
+
+      if (active) {
+        const elapsed = (now - startTime) / 1000;
+        mult = Number((1 + elapsed * 0.42 + Math.pow(elapsed, 1.3) * 0.09).toFixed(2));
+        multText.textContent = mult.toFixed(2) + "x";
+
+        const progress = Math.min(elapsed / 5.5, 1);
+        const rx = 45 + progress * (width - 95);
+        const ry = height - 48 - Math.pow(progress, 0.82) * (height - 105);
+
+        trail.push({ x: rx, y: ry });
+        if (trail.length > 60) trail.shift();
+
+        // رسم منحنی مسیر
+        if (trail.length > 1) {
+          ctx.beginPath();
+          ctx.moveTo(trail[0].x, trail[0].y);
+          for (let i = 1; i < trail.length; i++) {
+            ctx.lineTo(trail[i].x, trail[i].y);
+          }
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+        }
+
+        // رسم موشک
+        ctx.save();
+        ctx.translate(rx, ry);
+        ctx.rotate(-0.45);
+        ctx.font = "34px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("🚀", 0, 0);
+        ctx.restore();
+
+        if (mult >= limitMult) {
+          active = false;
+          multText.className = "multiplier-text stop";
+          subLabel.textContent = `پایان حرکت در ${limitMult.toFixed(2)}x`;
+          addHistory(limitMult, false);
+          launchBtn.disabled = false;
+          stopBtn.disabled = true;
+        }
+      } else if (trail.length > 0) {
+        const last = trail[trail.length - 1];
+        ctx.font = locked ? "34px sans-serif" : "36px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(locked ? "✨" : "💫", last.x, last.y);
+      }
+
+      requestAnimationFrame(render);
     }
 
-    function cashOut() {
-      if (!running) return;
-      clearInterval(loopId);
-      running = false;
-      const earned = Math.round(multiplier * 10);
-      score += earned;
-      scoreEl.textContent = score;
-      statusEl.textContent = `برداشت موفق در ${multiplier.toFixed(2)}x (+${earned} امتیاز)`;
-      startBtn.disabled = false;
-      cashoutBtn.disabled = true;
-      setTimeout(() => {
-        rocketEl.style.transform = "translate(-50%, 0)";
-      }, 800);
-    }
-
-    startBtn.addEventListener("click", startRound);
-    cashoutBtn.addEventListener("click", cashOut);
+    launchBtn.addEventListener("click", startFlight);
+    stopBtn.addEventListener("click", lockScore);
+    requestAnimationFrame(render);
   </script>
 </body>
 </html>
-
