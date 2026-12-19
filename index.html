@@ -216,12 +216,12 @@
       display: block;
     }
 
-    /* صفحه لیدربرد (Top 100) */
+    /* صفحه لیدربرد */
     .my-rank-banner {
       background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(30, 58, 138, 0.45));
       border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 16px;
-      padding: 12px 14px;
+      padding: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -232,9 +232,18 @@
       color: #38bdf8;
     }
     .my-rank-banner .rank-pts {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
       color: #34d399;
+    }
+    .lb-note {
+      font-size: 11px;
+      color: #94a3b8;
+      text-align: center;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.12);
     }
     .lb-list {
       flex: 1;
@@ -242,39 +251,29 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      padding-left: 2px;
     }
     .lb-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid rgba(148, 163, 184, 0.12);
-      font-size: 13px;
-    }
-    .lb-row.me {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: rgba(56, 189, 248, 0.55);
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      font-size: 14px;
     }
     .lb-left {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 700;
+      font-weight: 800;
     }
     .lb-pos {
-      width: 28px;
-      text-align: center;
+      color: #facc15;
       font-weight: 900;
-      color: #94a3b8;
     }
-    .lb-pos.top1 { color: #facc15; }
-    .lb-pos.top2 { color: #cbd5e1; }
-    .lb-pos.top3 { color: #fb923c; }
     .lb-score {
-      font-weight: 800;
+      font-weight: 900;
       color: #34d399;
     }
 
@@ -395,6 +394,316 @@
       color: #f8fafc;
       font-size: 16px;
       font-weight: 800;
+      text-align: center;
+    }
+    .quick-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .qbtn {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #cbd5e1;
+      padding: 6px 0;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .act-btn {
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .act-btn:active:not(:disabled) { transform: scale(0.97); }
+    .act-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    .btn-start {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #04210f;
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.3);
+    }
+    .btn-cashout {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #1c1302;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- 1. صفحه لودینگ -->
+    <div id="loading-screen" class="screen active">
+      <div class="loader-rocket">🚀</div>
+      <div class="brand-title">LEGACY ROCKET</div>
+      <div class="loader-sub">در حال آماده‌سازی گرافیک و لیدربرد...</div>
+      <div class="progress-wrap">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- 2. منوی اصلی -->
+    <div id="menu-screen" class="screen">
+      <div class="topbar">
+        <div class="user-chip">
+          <span class="dot"></span>
+          <span id="menu-user">بازیکن</span>
+        </div>
+        <div class="balance-chip"><span id="menu-points">1000</span> امتیاز</div>
+      </div>
+
+      <div class="menu-hero">
+        <div style="font-size:44px; filter:drop-shadow(0 0 18px rgba(56,189,248,0.65));">🚀</div>
+        <h2>منوی اصلی بازی</h2>
+        <p>نام و امتیاز واقعی شما در لیدربرد ثبت می‌شود</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <span>رتبه شما</span>
+          <strong id="menu-rank">#1</strong>
+        </div>
+        <div class="stat-card">
+          <span>بیشترین ضریب</span>
+          <strong id="best-mult">1.00x</strong>
+        </div>
+        <div class="stat-card">
+          <span>تعداد دورها</span>
+          <strong id="total-rounds">0</strong>
+        </div>
+      </div>
+
+      <div class="menu-grid">
+        <button id="playMenuBtn" class="menu-btn primary">
+          <span>🚀 استارت و ورود به بازی</span>
+          <span>◀</span>
+        </button>
+        <button id="lbMenuBtn" class="menu-btn gold">
+          <span>🏆 لیدربرد بازیکنان</span>
+          <span>TOP 100</span>
+        </button>
+        <button id="resetDataBtn" class="menu-btn danger">
+          <span>🔄 بازنشانی امتیازها به 1000</span>
+          <span>×</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. صفحه لیدربرد -->
+    <div id="leaderboard-screen" class="screen">
+      <div class="topbar">
+        <button id="lbBackBtn" class="back-btn">بازگشت</button>
+        <strong>لیدربرد (تا ۱۰۰ نفر برتر)</strong>
+        <button id="refreshLbBtn" class="back-btn">بروزرسانی</button>
+      </div>
+
+      <div class="my-rank-banner">
+        <div>
+          <div style="font-size:11px; color:#cbd5e1;">وضعیت شما (<span id="lb-my-name">بازیکن</span>)</div>
+          <div class="rank-num" id="lb-my-rank">رتبه #1</div>
+        </div>
+        <div style="text-align:left;">
+          <div style="font-size:11px; color:#cbd5e1;">امتیاز فعلی</div>
+          <div class="rank-pts" id="lb-my-points">1000</div>
+        </div>
+      </div>
+
+      <div id="lbNote" class="lb-note">
+        فقط بازیکنان واقعی ثبت‌شده در لیست نمایش داده می‌شوند.
+      </div>
+
+      <div id="lbList" class="lb-list"></div>
+    </div>
+
+    <!-- 4. صفحه بازی -->
+    <div id="game-screen" class="screen">
+      <div class="topbar">
+        <button id="backBtn" class="back-btn">منو</button>
+        <div class="balance-chip"><span id="game-points">1000</span> امتیاز</div>
+        <button id="gameLbBtn" class="back-btn">🏆 لیدربرد</button>
+      </div>
+
+      <div id="historyBar" class="history"></div>
+
+      <div class="stage">
+        <canvas id="gameCanvas"></canvas>
+        <div class="hud">
+          <div id="multDisplay" class="mult">1.00x</div>
+          <div id="statusDisplay" class="hud-status">آماده برای شروع</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="input-row">
+          <div class="field">
+            <label><span>مقدار این دور</span></label>
+            <input id="amountInput" type="number" min="10" step="10" value="50" />
+          </div>
+          <div class="field">
+            <label>
+              <span>اتو کش اوت (Auto)</span>
+              <input id="autoToggle" type="checkbox" checked />
+            </label>
+            <input id="autoInput" type="number" min="1.10" step="0.10" value="2.00" />
+          </div>
+        </div>
+
+        <div class="quick-row">
+          <button class="qbtn" data-act="half">1/2</button>
+          <button class="qbtn" data-act="double">2x</button>
+          <button class="qbtn" data-act="plus50">+50</button>
+          <button class="qbtn" data-act="max">MAX</button>
+        </div>
+
+        <div class="actions">
+          <button id="startBtn" class="act-btn btn-start">شروع پرواز</button>
+          <button id="cashoutBtn" class="act-btn btn-cashout" disabled>برداشت</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // اگر در آینده یک Endpoint واقعی برای لیدربرد سراسری ساختی، آدرسش را اینجا قرار بده
+    const LEADERBOARD_API_URL = "";
+
+    const tg = window.Telegram && window.Telegram.WebApp;
+    let tgUserId = "player_self";
+    let tgUserName = "بازیکن";
+
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (u) {
+        if (u.id) tgUserId = String(u.id);
+        if (u.first_name) tgUserName = u.first_name;
+      }
+    }
+
+    document.getElementById("menu-user").textContent = tgUserName;
+    document.getElementById("lb-my-name").textContent = tgUserName;
+
+    const STORAGE_KEY = "legacy_rocket_save_v4";
+    const defaultData = { points: 1000, bestMult: 1.0, rounds: 0, history: [], entered: false };
+    let data = loadData();
+    let realPlayers = [];
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultData };
+        const parsed = JSON.parse(raw);
+        return {
+          points: typeof parsed.points === "number" ? parsed.points : 1000,
+          bestMult: typeof parsed.bestMult === "number" ? parsed.bestMult : 1.0,
+          rounds: typeof parsed.rounds === "number" ? parsed.rounds : 0,
+          history: Array.isArray(parsed.history) ? parsed.history : [],
+          entered: Boolean(parsed.entered)
+        };
+      } catch {
+        return { ...defaultData };
+      }
+    }
+
+    function buildLeaderboardList() {
+      const meEntry = {
+        id: tgUserId,
+        name: tgUserName,
+        points: Math.floor(data.points),
+        bestMult: data.bestMult,
+        entered: data.entered,
+        isMe: true
+      };
+
+      const others = Array.isArray(realPlayers)
+        ? realPlayers.filter(p => String(p.id) !== String(tgUserId))
+        : [];
+
+      const combined = [meEntry, ...others]
+        .sort((a, b) => b.points - a.points)
+        .slice(0, 100);
+
+      const myRank = combined.findIndex(p => p.id === tgUserId) + 1;
+      return { list: combined, rank: myRank > 0 ? myRank : 1 };
+    }
+
+    async function fetchRealLeaderboard() {
+      if (!LEADERBOARD_API_URL) return;
+      try {
+        await fetch(LEADERBOARD_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            id: tgUserId,
+            name: tgUserName,
+            points: Math.floor(data.points),
+            bestMult: data.bestMult,
+            entered: data.entered
+          })
+        });
+        const res = await fetch(`${LEADERBOARD_API_URL}?limit=100`);
+        if (res.ok) {
+          const json = await res.json();
+          if (Array.isArray(json.players)) {
+            realPlayers = json.players;
+            renderLeaderboard();
+          }
+        }
+      } catch {}
+    }
+
+    function renderLeaderboard() {
+      const { list, rank } = buildLeaderboardList();
+      document.getElementById("menu-rank").textContent = `#${rank}`;
+      document.getElementById("lb-my-rank").textContent = `رتبه #${rank}`;
+      document.getElementById("lb-my-points").textContent = Math.floor(data.points);
+
+      const noteEl = document.getElementById("lbNote");
+      noteEl.textContent = list.length === 1
+        ? "در حال حاضر فقط شما در این مینی‌گیم ثبت شده‌اید و در جایگاه #۱ قرار دارید."
+        : `${list.length} بازیکن واقعی در لیست (تا ۱۰۰ نفر برتر)`;
+
+      const container = document.getElementById("lbList");
+      container.innerHTML = "";
+
+      list.forEach((item, index) => {
+        const pos = index + 1;
+        const row = document.createElement("div");
+        row.className = "lb-row";
+        row.innerHTML = `
+          <div class="lb-left">
+            <span class="lb-pos">${pos === 1 ? "🥇 #1" : "#" + pos}</span>
+            <span>${item.name}${item.isMe ? " (شما)" : ""}</span>
+          </div>
+          <span class="lb-score">${Math.floor(item.points)} امتیاز</span>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function saveData(markEntered = false) {
+      if (markEntered) data.entered = true;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      syncUI();
+      fetchRealLeaderboard();
+    }
+
+    function syncUI() {
+      document.getElementById("menu-points").textContent = Math.floor(data.points);
+      document.getElementById("game-points").textContent = Math.floor(data.points);
+     
       text-align: center;
     }
     .quick-row {
