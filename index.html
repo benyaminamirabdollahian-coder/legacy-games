@@ -1,1 +1,190 @@
-<h1>Rocket Game Loading</h1>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Rocket Game</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+    body {
+      background: #0b0f19;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+    }
+    .topbar {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #131a2a;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid #1e293b;
+      font-size: 14px;
+    }
+    .stage {
+      width: 100%;
+      max-width: 460px;
+      height: 320px;
+      background: radial-gradient(circle at top, #172554 0%, #0f172a 65%, #090d16 100%);
+      border-radius: 20px;
+      border: 1px solid #1e293b;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 16px 0;
+    }
+    .multiplier {
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #38bdf8;
+      z-index: 2;
+    }
+    .multiplier.crashed {
+      color: #ef4444;
+    }
+    .status {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #94a3b8;
+      z-index: 2;
+    }
+    .rocket {
+      font-size: 42px;
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      transition: transform 0.08s linear;
+    }
+    .controls {
+      width: 100%;
+      max-width: 460px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    button {
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-start { background: #22c55e; color: #052e16; }
+    .btn-cashout { background: #f59e0b; color: #1c1917; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span id="user-info">کاربر تلگرام</span>
+    <span>امتیاز: <strong id="score">0</strong></span>
+  </div>
+
+  <div class="stage">
+    <div id="multiplier" class="multiplier">1.00x</div>
+    <div id="status" class="status">آماده برای شروع</div>
+    <div id="rocket" class="rocket">🚀</div>
+  </div>
+
+  <div class="controls">
+    <button id="start-btn" class="btn-start">شروع پرواز</button>
+    <button id="cashout-btn" class="btn-cashout" disabled>برداشت (Cash Out)</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (user) {
+        document.getElementById("user-info").textContent = user.first_name || "کاربر";
+      }
+    }
+
+    const multEl = document.getElementById("multiplier");
+    const statusEl = document.getElementById("status");
+    const rocketEl = document.getElementById("rocket");
+    const startBtn = document.getElementById("start-btn");
+    const cashoutBtn = document.getElementById("cashout-btn");
+    const scoreEl = document.getElementById("score");
+
+    let running = false;
+    let multiplier = 1.0;
+    let crashAt = 1.5;
+    let score = 0;
+    let loopId = null;
+
+    function startRound() {
+      if (running) return;
+      running = true;
+      multiplier = 1.0;
+      crashAt = Number((1.2 + Math.random() * 3.5).toFixed(2));
+      multEl.classList.remove("crashed");
+      multEl.textContent = "1.00x";
+      statusEl.textContent = "در حال اوج گرفتن...";
+      startBtn.disabled = true;
+      cashoutBtn.disabled = false;
+
+      const startTime = performance.now();
+
+      loopId = setInterval(() => {
+        const elapsed = (performance.now() - startTime) / 1000;
+        multiplier = Number((1 + elapsed * 0.45 + Math.pow(elapsed, 1.35) * 0.08).toFixed(2));
+        multEl.textContent = multiplier.toFixed(2) + "x";
+
+        const climb = Math.min(elapsed * 32, 160);
+        const sway = Math.sin(elapsed * 8) * 14;
+        rocketEl.style.transform = `translate(calc(-50% + ${sway}px), -${climb}px) rotate(-12deg)`;
+
+        if (multiplier >= crashAt) {
+          clearInterval(loopId);
+          running = false;
+          multEl.classList.add("crashed");
+          statusEl.textContent = `انفجار در ${crashAt.toFixed(2)}x!`;
+          rocketEl.textContent = "💥";
+          startBtn.disabled = false;
+          cashoutBtn.disabled = true;
+          setTimeout(() => {
+            rocketEl.textContent = "🚀";
+            rocketEl.style.transform = "translate(-50%, 0)";
+          }, 1200);
+        }
+      }, 60);
+    }
+
+    function cashOut() {
+      if (!running) return;
+      clearInterval(loopId);
+      running = false;
+      const earned = Math.round(multiplier * 10);
+      score += earned;
+      scoreEl.textContent = score;
+      statusEl.textContent = `برداشت موفق در ${multiplier.toFixed(2)}x (+${earned} امتیاز)`;
+      startBtn.disabled = false;
+      cashoutBtn.disabled = true;
+      setTimeout(() => {
+        rocketEl.style.transform = "translate(-50%, 0)";
+      }, 800);
+    }
+
+    startBtn.addEventListener("click", startRound);
+    cashoutBtn.addEventListener("click", cashOut);
+  </script>
+</body>
+</html>
+
