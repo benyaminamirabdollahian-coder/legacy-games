@@ -31,59 +31,38 @@
       height: 100vh;
       max-height: 920px;
       position: relative;
-      display: flex;
-      flex-direction: column;
       background: radial-gradient(circle at top, #111c3a 0%, #060913 60%);
       overflow: hidden;
     }
 
-    .screen {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      padding: 16px;
-      gap: 12px;
-      animation: fadeIn 0.25s ease;
-    }
-    .screen.active { display: flex; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     /* صفحه لودینگ */
     #loading-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
+      padding: 20px;
       background: radial-gradient(circle at center, #172554 0%, #060913 70%);
-      cursor: pointer;
     }
     .loader-rocket {
       font-size: 54px;
-      margin-bottom: 16px;
-      animation: floatRocket 1.2s ease-in-out infinite;
+      margin-bottom: 14px;
       filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.7));
-    }
-    @keyframes floatRocket {
-      0%, 100% { transform: translateY(0) rotate(-4deg); }
-      50% { transform: translateY(-14px) rotate(4deg); }
     }
     .brand-title {
       font-size: 28px;
       font-weight: 900;
-      letter-spacing: 1px;
-      background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #38bdf8;
       margin-bottom: 6px;
     }
     .loader-sub {
       font-size: 13px;
       color: #94a3b8;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     .progress-wrap {
       width: 75%;
@@ -97,22 +76,29 @@
       height: 100%;
       width: 100%;
       background: linear-gradient(90deg, #0ea5e9, #34d399);
-      box-shadow: 0 0 14px #38bdf8;
-      animation: fillBar 1.1s ease-out forwards;
+      animation: fillBar 1s linear forwards;
     }
     @keyframes fillBar {
       from { width: 0%; }
       to { width: 100%; }
     }
 
-    /* هدر مشترک */
+    /* صفحات اصلی */
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      padding: 16px;
+      gap: 12px;
+    }
+
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(15, 23, 42, 0.85);
       border: 1px solid rgba(148, 163, 184, 0.16);
-      backdrop-filter: blur(12px);
       padding: 10px 14px;
       border-radius: 16px;
     }
@@ -128,7 +114,6 @@
       height: 8px;
       border-radius: 50%;
       background: #22c55e;
-      box-shadow: 0 0 10px #22c55e;
     }
     .balance-chip {
       background: rgba(56, 189, 248, 0.12);
@@ -140,7 +125,6 @@
       font-weight: 800;
     }
 
-    /* منوی اصلی */
     #menu-screen {
       justify-content: space-between;
     }
@@ -150,7 +134,6 @@
       border-radius: 22px;
       background: linear-gradient(145deg, rgba(30, 58, 138, 0.45), rgba(15, 23, 42, 0.85));
       border: 1px solid rgba(56, 189, 248, 0.25);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
     }
     .menu-hero h2 {
       font-size: 23px;
@@ -161,6 +144,29 @@
       font-size: 12px;
       color: #94a3b8;
       margin-top: 6px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat-card {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .stat-card span {
+      display: block;
+      font-size: 10px;
+      color: #94a3b8;
+    }
+    .stat-card strong {
+      font-size: 15px;
+      color: #34d399;
+      margin-top: 4px;
+      display: block;
     }
     .menu-grid {
       display: flex;
@@ -180,16 +186,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: transform 0.12s ease;
     }
-    .menu-btn:active { transform: scale(0.98); }
     .menu-btn.primary {
       background: linear-gradient(135deg, #0ea5e9, #2563eb);
       border: none;
-      box-shadow: 0 10px 25px rgba(14, 165, 233, 0.35);
     }
     .menu-btn.gold {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(15, 23, 42, 0.9));
+      background: rgba(245, 158, 11, 0.16);
       border-color: rgba(245, 158, 11, 0.45);
       color: #fbbf24;
     }
@@ -197,33 +200,10 @@
       color: #fb7185;
       border-color: rgba(251, 113, 133, 0.25);
     }
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .stat-card {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      border-radius: 14px;
-      padding: 10px 6px;
-      text-align: center;
-    }
-    .stat-card span {
-      display: block;
-      font-size: 10px;
-      color: #94a3b8;
-    }
-    .stat-card strong {
-      font-size: 15px;
-      color: #34d399;
-      margin-top: 4px;
-      display: block;
-    }
 
-    /* صفحه لیدربرد */
+    /* لیدربرد */
     .my-rank-banner {
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(30, 58, 138, 0.45));
+      background: rgba(14, 165, 233, 0.18);
       border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 16px;
       padding: 14px;
@@ -231,16 +211,8 @@
       justify-content: space-between;
       align-items: center;
     }
-    .my-rank-banner .rank-num {
-      font-size: 20px;
-      font-weight: 900;
-      color: #38bdf8;
-    }
-    .my-rank-banner .rank-pts {
-      font-size: 16px;
-      font-weight: 800;
-      color: #34d399;
-    }
+    .rank-num { font-size: 20px; font-weight: 900; color: #38bdf8; }
+    .rank-pts { font-size: 16px; font-weight: 800; color: #34d399; }
     .lb-note {
       font-size: 11px;
       color: #94a3b8;
@@ -248,7 +220,6 @@
       padding: 6px 10px;
       border-radius: 12px;
       background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.12);
     }
     .lb-list {
       flex: 1;
@@ -266,25 +237,12 @@
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.45);
       font-size: 14px;
-    }
-    .lb-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
       font-weight: 800;
     }
-    .lb-pos {
-      color: #facc15;
-      font-weight: 900;
-    }
-    .lb-score {
-      font-weight: 900;
-      color: #34d399;
-    }
 
-    /* صفحه بازی */
+    /* بازی */
     .back-btn {
-      background: rgba(30, 41, 59, 0.85);
+      background: rgba(30, 41, 59, 0.9);
       border: 1px solid rgba(148, 163, 184, 0.2);
       color: #e2e8f0;
       padding: 6px 12px;
@@ -298,36 +256,27 @@
       gap: 6px;
       overflow-x: auto;
       min-height: 28px;
-      scrollbar-width: none;
     }
-    .history::-webkit-scrollbar { display: none; }
     .pill {
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
       background: rgba(30, 41, 59, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.18);
       white-space: nowrap;
     }
-    .pill.high { color: #34d399; border-color: rgba(52, 211, 153, 0.35); }
-    .pill.low { color: #fb7185; border-color: rgba(251, 113, 133, 0.35); }
-
+    .pill.high { color: #34d399; }
+    .pill.low { color: #fb7185; }
     .stage {
       flex: 1;
-      min-height: 230px;
+      min-height: 220px;
       border-radius: 22px;
       overflow: hidden;
       position: relative;
       border: 1px solid rgba(56, 189, 248, 0.28);
-      box-shadow: inset 0 0 40px rgba(14, 165, 233, 0.08), 0 18px 40px rgba(0, 0, 0, 0.5);
       background: #070c18;
     }
-    canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    canvas { width: 100%; height: 100%; display: block; }
     .hud {
       position: absolute;
       inset: 0;
@@ -342,29 +291,20 @@
       font-size: 52px;
       font-weight: 900;
       color: #f8fafc;
-      text-shadow: 0 0 28px rgba(56, 189, 248, 0.65);
-      line-height: 1;
+      text-shadow: 0 0 24px rgba(56, 189, 248, 0.6);
     }
-    .mult.saved {
-      color: #34d399;
-      text-shadow: 0 0 28px rgba(52, 211, 153, 0.7);
-    }
-    .mult.ended {
-      color: #fb7185;
-      text-shadow: 0 0 28px rgba(251, 113, 133, 0.7);
-    }
+    .mult.saved { color: #34d399; }
+    .mult.ended { color: #fb7185; }
     .hud-status {
       margin-top: 8px;
       font-size: 13px;
       color: #cbd5e1;
-      background: rgba(6, 9, 19, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(6, 9, 19, 0.75);
       padding: 4px 14px;
       border-radius: 999px;
     }
-
     .panel {
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.9);
       border: 1px solid rgba(148, 163, 184, 0.16);
       border-radius: 18px;
       padding: 12px;
@@ -378,7 +318,7 @@
       gap: 10px;
     }
     .field {
-      background: rgba(6, 9, 19, 0.75);
+      background: rgba(6, 9, 19, 0.8);
       border: 1px solid rgba(148, 163, 184, 0.2);
       border-radius: 12px;
       padding: 8px 10px;
@@ -386,7 +326,6 @@
     .field label {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       font-size: 11px;
       color: #94a3b8;
       margin-bottom: 4px;
@@ -397,6 +336,324 @@
       border: none;
       outline: none;
       color: #f8fafc;
+      font-size: 16px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .quick-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .qbtn {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #cbd5e1;
+      padding: 6px 0;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .act-btn {
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .act-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    .btn-start { background: linear-gradient(135deg, #22c55e, #16a34a); color: #04210f; }
+    .btn-cashout { background: linear-gradient(135deg, #f59e0b, #d97706); color: #1c1302; }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- لودینگ -->
+    <div id="loading-screen" onclick="openMenu()">
+      <div class="loader-rocket">🚀</div>
+      <div class="brand-title">LEGACY ROCKET</div>
+      <div class="loader-sub">در حال ورود... (یا ضربه بزنید)</div>
+      <div class="progress-wrap">
+        <div class="progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- منو -->
+    <div id="menu-screen" class="screen">
+      <div class="topbar">
+        <div class="user-chip"><span class="dot"></span><span id="menu-user">بازیکن</span></div>
+        <div class="balance-chip"><span id="menu-points">1000</span> امتیاز</div>
+      </div>
+
+      <div class="menu-hero">
+        <div style="font-size:44px;">🚀</div>
+        <h2>منوی اصلی بازی</h2>
+        <p>نام و امتیاز شما در لیدربرد ثبت می‌شود</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card"><span>رتبه شما</span><strong id="menu-rank">#1</strong></div>
+        <div class="stat-card"><span>بیشترین ضریب</span><strong id="best-mult">1.00x</strong></div>
+        <div class="stat-card"><span>تعداد دورها</span><strong id="total-rounds">0</strong></div>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-btn primary" onclick="openGame()"><span>🚀 استارت و ورود به بازی</span><span>◀</span></button>
+        <button class="menu-btn gold" onclick="openLeaderboard()"><span>🏆 لیدربرد بازیکنان</span><span>TOP 100</span></button>
+        <button class="menu-btn danger" onclick="resetPoints()"><span>🔄 بازنشانی امتیازها به 1000</span><span>×</span></button>
+      </div>
+    </div>
+
+    <!-- لیدربرد -->
+    <div id="leaderboard-screen" class="screen">
+      <div class="topbar">
+        <button class="back-btn" onclick="openMenu()">بازگشت</button>
+        <strong>لیدربرد (تا ۱۰۰ نفر برتر)</strong>
+        <button class="back-btn" onclick="renderLeaderboard()">بروزرسانی</button>
+      </div>
+
+      <div class="my-rank-banner">
+        <div>
+          <div style="font-size:11px; color:#cbd5e1;">وضعیت شما (<span id="lb-my-name">بازیکن</span>)</div>
+          <div class="rank-num" id="lb-my-rank">رتبه #1</div>
+        </div>
+        <div style="text-align:left;">
+          <div style="font-size:11px; color:#cbd5e1;">امتیاز فعلی</div>
+          <div class="rank-pts" id="lb-my-points">1000</div>
+        </div>
+      </div>
+
+      <div class="lb-note">فقط بازیکنان واقعی ثبت‌شده در لیست نمایش داده می‌شوند.</div>
+      <div id="lbList" class="lb-list"></div>
+    </div>
+
+    <!-- بازی -->
+    <div id="game-screen" class="screen">
+      <div class="topbar">
+        <button class="back-btn" onclick="openMenu()">منو</button>
+        <div class="balance-chip"><span id="game-points">1000</span> امتیاز</div>
+        <button class="back-btn" onclick="openLeaderboard()">🏆 لیدربرد</button>
+      </div>
+
+      <div id="historyBar" class="history"></div>
+
+      <div class="stage">
+        <canvas id="gameCanvas"></canvas>
+        <div class="hud">
+          <div id="multDisplay" class="mult">1.00x</div>
+          <div id="statusDisplay" class="hud-status">آماده برای شروع</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="input-row">
+          <div class="field">
+            <label><span>مقدار این دور</span></label>
+            <input id="amountInput" type="number" min="10" step="10" value="50" />
+          </div>
+          <div class="field">
+            <label>
+              <span>اتو کش اوت (Auto)</span>
+              <input id="autoToggle" type="checkbox" checked />
+            </label>
+            <input id="autoInput" type="number" min="1.10" step="0.10" value="2.00" />
+          </div>
+        </div>
+
+        <div class="quick-row">
+          <button class="qbtn" onclick="quickSet('half')">1/2</button>
+          <button class="qbtn" onclick="quickSet('double')">2x</button>
+          <button class="qbtn" onclick="quickSet('plus50')">+50</button>
+          <button class="qbtn" onclick="quickSet('max')">MAX</button>
+        </div>
+
+        <div class="actions">
+          <button id="startBtn" class="act-btn btn-start" onclick="startRound()">شروع پرواز</button>
+          <button id="cashoutBtn" class="act-btn btn-cashout" onclick="cashOut(false)" disabled>برداشت</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    var active = false;
+
+    function openMenu() {
+      if (active) return;
+      document.getElementById("loading-screen").style.display = "none";
+      document.getElementById("menu-screen").style.display = "flex";
+      document.getElementById("leaderboard-screen").style.display = "none";
+      document.getElementById("game-screen").style.display = "none";
+      syncUI();
+    }
+
+    function openLeaderboard() {
+      if (active) return;
+      document.getElementById("loading-screen").style.display = "none";
+      document.getElementById("menu-screen").style.display = "none";
+      document.getElementById("leaderboard-screen").style.display = "flex";
+      document.getElementById("game-screen").style.display = "none";
+      renderLeaderboard();
+    }
+
+    function openGame() {
+      document.getElementById("loading-screen").style.display = "none";
+      document.getElementById("menu-screen").style.display = "none";
+      document.getElementById("leaderboard-screen").style.display = "none";
+      document.getElementById("game-screen").style.display = "flex";
+      saveData(true);
+      setTimeout(resizeCanvas, 50);
+    }
+
+    // ورود خودکار به منو بعد از ۱ ثانیه
+    setTimeout(openMenu, 1000);
+
+    var tg = window.Telegram && window.Telegram.WebApp;
+    var tgUserName = "بازیکن";
+    if (tg) {
+      try { tg.ready(); tg.expand(); } catch (e) {}
+      if (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) {
+        tgUserName = tg.initDataUnsafe.user.first_name;
+      }
+    }
+    document.getElementById("menu-user").textContent = tgUserName;
+    document.getElementById("lb-my-name").textContent = tgUserName;
+
+    var STORAGE_KEY = "legacy_rocket_save_v6";
+    var data = { points: 1000, bestMult: 1.0, rounds: 0, history: [], entered: false };
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var p = JSON.parse(raw);
+        data.points = typeof p.points === "number" ? p.points : 1000;
+        data.bestMult = typeof p.bestMult === "number" ? p.bestMult : 1.0;
+        data.rounds = typeof p.rounds === "number" ? p.rounds : 0;
+        data.history = Array.isArray(p.history) ? p.history : [];
+        data.entered = Boolean(p.entered);
+      }
+    } catch (e) {}
+
+    function saveData(markEntered) {
+      if (markEntered) data.entered = true;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+      syncUI();
+    }
+
+    function syncUI() {
+      var pts = Math.floor(data.points);
+      document.getElementById("menu-points").textContent = pts;
+      document.getElementById("game-points").textContent = pts;
+      document.getElementById("lb-my-points").textContent = pts;
+      document.getElementById("best-mult").textContent = data.bestMult.toFixed(2) + "x";
+      document.getElementById("total-rounds").textContent = data.rounds;
+      document.getElementById("menu-rank").textContent = "#1";
+      document.getElementById("lb-my-rank").textContent = "رتبه #1";
+
+      var hBar = document.getElementById("historyBar");
+      hBar.innerHTML = "";
+      data.history.slice(0, 10).forEach(function (item) {
+        var div = document.createElement("div");
+        div.className = "pill " + (item.good ? "high" : "low");
+        div.textContent = item.val.toFixed(2) + "x";
+        hBar.appendChild(div);
+      });
+    }
+
+    function renderLeaderboard() {
+      syncUI();
+      var lbList = document.getElementById("lbList");
+      lbList.innerHTML = '<div class="lb-row"><span>🥇 #1 ' + tgUserName + ' (شما)</span><span>' + Math.floor(data.points) + ' امتیاز</span></div>';
+    }
+
+    function resetPoints() {
+      data = { points: 1000, bestMult: 1.0, rounds: 0, history: [], entered: data.entered };
+      saveData(false);
+    }
+
+    function quickSet(act) {
+      if (active) return;
+      var inp = document.getElementById("amountInput");
+      var val = parseInt(inp.value, 10) || 10;
+      if (act === "half") val = Math.max(10, Math.floor(val / 2));
+      if (act === "double") val = Math.min(Math.floor(data.points), val * 2);
+      if (act === "plus50") val = Math.min(Math.floor(data.points), val + 50);
+      if (act === "max") val = Math.max(10, Math.floor(data.points));
+      inp.value = val;
+    }
+
+    var canvas = document.getElementById("gameCanvas");
+    var ctx = canvas.getContext("2d");
+    var width = 320, height = 240;
+
+    function resizeCanvas() {
+      var rect = canvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        width = rect.width;
+        height = rect.height;
+        canvas.width = width;
+        canvas.height = height;
+      }
+    }
+
+    var mult = 1.0, crashAt = 2.0, stake = 50, startTime = 0, trail = [];
+    var stars = [];
+    for (var i = 0; i < 40; i++) {
+      stars.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 1.5, s: 0.1 + Math.random() * 0.2 });
+    }
+
+    function startRound() {
+      if (active) return;
+      stake = Math.max(10, Math.floor(Number(document.getElementById("amountInput").value) || 0));
+      if (stake > data.points) {
+        document.getElementById("statusDisplay").textContent = "امتیاز کافی نیست!";
+        return;
+      }
+      data.points -= stake;
+      data.rounds += 1;
+      saveData(true);
+
+      active = true;
+      mult = 1.0;
+      crashAt = Number((1.2 + Math.pow(Math.random(), 1.35) * 6.5).toFixed(2));
+      startTime = performance.now();
+      trail = [];
+
+      document.getElementById("multDisplay").className = "mult";
+      document.getElementById("multDisplay").textContent = "1.00x";
+      document.getElementById("statusDisplay").textContent = "در حال اوج گرفتن...";
+      document.getElementById("startBtn").disabled = true;
+      document.getElementById("cashoutBtn").disabled = false;
+    }
+
+    function cashOut(isAuto) {
+      if (!active) return;
+      active = false;
+      var reward = Math.floor(stake * mult);
+      data.points += reward;
+      if (mult > data.bestMult) data.bestMult = mult;
+      data.history.unshift({ val: mult, good: true });
+      data.history = data.history.slice(0, 12);
+      saveData(true);
+
+      document.getElementById("multDisplay").className = "mult saved";
+      document.getElementById("statusDisplay").textContent = (isAuto ? "ثبت خودکار" : "برداشت موفق") + " در " + mult.toFixed(2) + "x (+" + reward + ")";
+      document.getElementById("startBtn").disabled = false;
+      document.getElementById("cashoutBtn").disabled = true;
+    }
+
+    function endRound() {
+      active = false;
+      data.history.unshift({ val: crashAt, good: false });
+      data.historyc;
       font-size: 16px;
       font-weight: 800;
       text-align: center;
